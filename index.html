@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hádej akord</title>
+</head>
+<body>
+  <h1>Hádej akord</h1>
+
+  <!-- Step 1: Mode Selection -->
+  <section id="mode-screen">
+    <h2>Co budeme procvičovat?</h2>
+    <button id="mode-chord-btn" type="button" data-mode="chord">
+      Dur vs Moll
+    </button>
+    <button id="mode-count-btn" type="button" data-mode="count">
+      Počet tónů v souzvuku
+    </button>
+  </section>
+
+  <!-- Step 2: Active Gameplay -->
+  <section id="game-screen" hidden>
+    <p id="mode-label"></p>
+    <p id="score-display">Skóre: 0 / 0</p>
+
+    <button id="replay-btn" type="button" disabled>Přehrát znova</button>
+    <button id="next-btn" type="button">Další</button>
+    <button id="change-mode-btn" type="button">Změnit mód</button>
+
+    <div id="answer-controls"></div>
+    <p id="feedback"></p>
+  </section>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
