@@ -1,3 +1,36 @@
+/* Theme variables */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-hover: #eef3f8;
+  --text: #1e242b;
+  --text-muted: #4b5b6c;
+  --border: #dce2e8;
+  --border-button: #b8c4d0;
+  --border-hover: #8fa1b5;
+  --feedback-bg: #f5f7fa;
+  --feedback-border: #6b7f95;
+  --shadow: rgba(15, 23, 42, 0.05);
+}
+
+body.dark-mode {
+  color-scheme: dark;
+
+  --bg: #171b22;
+  --surface: #222832;
+  --surface-hover: #303a47;
+  --text: #e6eaf0;
+  --text-muted: #aab6c5;
+  --border: #3a4655;
+  --border-button: #526174;
+  --border-hover: #8193a9;
+  --feedback-bg: #2a333f;
+  --feedback-border: #91a8c4;
+  --shadow: rgba(0, 0, 0, 0.2);
+}
+
 /* Basic box model and readable defaults */
 *,
 *::before,
@@ -14,8 +47,9 @@ body {
   padding: 2rem 1rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
-  color: #1e242b;
-  background-color: #f5f7fa;
+  color: var(--text);
+  background-color: var(--bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Main container aligned nicely on desktop and mobile */
@@ -43,11 +77,12 @@ h2 {
 /* Card-like panels for mode selection and gameplay */
 #mode-screen,
 #game-screen {
-  background-color: #ffffff;
-  border: 1px solid #dce2e8;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 /* Shared button styling */
@@ -56,15 +91,15 @@ button {
   cursor: pointer;
   padding: 0.6rem 1rem;
   border-radius: 8px;
-  border: 1px solid #b8c4d0;
-  background-color: #ffffff;
-  color: #1e242b;
+  border: 1px solid var(--border-button);
+  background-color: var(--surface);
+  color: var(--text);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 button:hover:not(:disabled) {
-  background-color: #eef3f8;
-  border-color: #8fa1b5;
+  background-color: var(--surface-hover);
+  border-color: var(--border-hover);
 }
 
 button:active:not(:disabled) {
@@ -74,6 +109,36 @@ button:active:not(:disabled) {
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--border-hover);
+  outline-offset: 2px;
+}
+
+/* Answer feedback */
+.wrong-answer {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+  color: #842029;
+}
+
+.correct-answer {
+  background-color: #d1e7dd;
+  border-color: #198754;
+  color: #0f5132;
+}
+
+body.dark-mode .wrong-answer {
+  background-color: #512b32;
+  border-color: #e06c75;
+  color: #ffb3ba;
+}
+
+body.dark-mode .correct-answer {
+  background-color: #244638;
+  border-color: #4caf83;
+  color: #a5e6c2;
 }
 
 /* Mode selection buttons stacked cleanly */
@@ -94,7 +159,7 @@ button:disabled {
   margin: 0 0 0.25rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #4b5b6c;
+  color: var(--text-muted);
 }
 
 #score-display {
@@ -136,6 +201,13 @@ button:disabled {
   min-height: 1.5rem;
   padding: 0.75rem 0.9rem;
   border-radius: 8px;
-  background-color: #f5f7fa;
-  border-left: 4px solid #6b7f95;
+  background-color: var(--feedback-bg);
+  border-left: 4px solid var(--feedback-border);
+}
+
+#dark-mode-toggle {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  border-radius: 50%;
 }

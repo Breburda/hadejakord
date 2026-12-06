@@ -19,18 +19,19 @@ const PITCH_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb",
 const CHORD_VOICINGS = {
     '': [[0, 4, 7], [-24, -17, -8], [0, 7, 16], [4, 7, 12], [7, 12, 16], [-5, 0, 4], [-24, -12, -5, 0, 4, 7], [-12, -5, 0, 7, 12, 16], [4, 12, 19]],
     'm': [[0, 3, 7], [-24, -17, -9], [0, 7, 15], [3, 7, 12], [7, 12, 15], [-5, 0, 3], [-24, -12, -5, 0, 3, 7], [-12, -5, 0, 7, 12, 15], [3, 12, 19]],
+    'm-5': [[0, 3, 6], [-24, -18, -9], [0, 6, 15], [3, 6, 12], [6, 12, 15], [-6, 0, 3], [-24, -12, -6, 0, 3, 6], [-12, -6, 0, 6, 12, 15], [3, 12, 18]],
     'maj7': [[0, 4, 7, 11], [7, 11, 12, 16], [19, 23, 24, 28], [-24, -12, -5, -1, 4, 7], [-12, -5, 4, 11], [0, 11, 16, 19]],
     '7': [[0, 4, 7, 10], [7, 10, 12, 16], [19, 22, 24, 28], [-24, -12, -5, -2, 4, 7], [-12, -5, 4, 10], [0, 10, 16, 19]],
     'm7': [[0, 3, 7, 10], [7, 10, 12, 15], [19, 22, 24, 27], [-24, -12, -5, -2, 3, 7], [-12, -5, 3, 10], [0, 10, 15, 19]],
     'm6': [[0, 3, 7, 9], [7, 9, 12, 15], [19, 21, 24, 27], [-24, -12, -5, 3, 7, 9, 15], [-12, -5, 3, 9], [0, 9, 15, 19]],
     'dim7': [[0, 3, 6, 9], [-12, -3, 6, 15], [0, 9, 18, 27], [-24, -12, -6, 3, 6, 9, 15], [-12, -6, 3, 9], [0, 9, 15, 18]],
     'mmaj7': [[0, 3, 7, 11], [7, 11, 12, 15], [19, 23, 24, 27], [-24, -12, -5, -1, 3, 7], [-12, -5, 3, 11], [0, 11, 15, 19]],
-    'aug': [[0, 4, 8, 12], [-24, -16, -8], [0, 8, 16], [-24, -12, -4, 0, 4, 8], [-12, -4, 0, 8, 12, 16], [0, 8, 16, 20]],
+    'aug': [[0, 4, 8], [-24, -16, -8], [0, 8, 16], [-12, -4, 4], [8, 16, 24], [12, 16, 20]],
     'augmaj7': [[0, 4, 8, 11], [8, 11, 12, 16], [20, 23, 24, 28], [-24, -12, -4, -1, 4, 8], [-12, -4, 4, 11], [0, 11, 16, 20]],
     '7-5': [[0, 4, 6, 10], [6, 10, 12, 16], [18, 22, 24, 28], [-24, -12, -6, -2, 4, 6], [-12, -6, 4, 10], [0, 10, 16, 18]],
     'add9': [[0, 4, 7, 14], [7, 12, 14, 16], [19, 24, 26, 28], [-24, -12, -5, 2, 4, 7], [-12, -5, 4, 14], [0, 14, 16, 19]],
-    'maj9': [[0, 4, 7, 11, 14], [7, 11, 12, 14, 16], [19, 23, 24, 26, 28], [-24, -12, -5, -1, 2, 4, 7], [-12, -5, 4, 11, 14], [0, 11, 14, 16, 19]],
-    'sus': [[0, 5, 7, 12], [-24, -17, -7], [0, 7, 17], [-24, -12, -5, 0, 5, 7], [-12, -5, 0, 7, 12, 17], [0, 7, 17, 19]],
+    // 'maj9': [[0, 4, 7, 11, 14], [7, 11, 12, 14, 16], [19, 23, 24, 26, 28], [-24, -12, -5, -1, 2, 4, 7], [-12, -5, 4, 11, 14], [0, 11, 14, 16, 19]],
+    'sus': [[0, 5, 7], [-24, -17, -7], [0, 7, 17], [-5, 0, 5], [-12, -5, 5], [0, 7, 17]],
     'maj7-5': [[0, 4, 6, 11], [6, 11, 12, 16], [18, 23, 24, 28], [-24, -12, -6, -1, 4, 6], [-12, -6, 4, 11], [0, 11, 16, 18]],
 
     'dyad_min_2': [
@@ -63,14 +64,24 @@ const CHORD_VOICINGS = {
         [0, 6], [0, 6], [0, 18],
         [12, 18], [12, 18], [24, 30]
     ],
+
+    'cluster_semitone_3': [
+        [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 6], [0, 6, 7]
+    ],
+
+    'cluster_whole_tone_3': [
+        [0, 2, 4], [0, 3, 5], [0, 4, 6], [0, 6, 7], [0, 5, 7], [0, 2, 6]
+    ]
 };
 
+let darkMode = false;
 let currentMode = null; // "chord" or "count"
 let currentChord = null;
 let roundAnswered = false;
 let score = 0;
 let totalRounds = 0;
 
+const darkModeToggle = document.getElementById("dark-mode-toggle");
 const modeScreen = document.getElementById("mode-screen");
 const gameScreen = document.getElementById("game-screen");
 const modeChordBtn = document.getElementById("mode-chord-btn");
@@ -162,8 +173,8 @@ function renderAnswerButtons() {
 
   if (currentMode === "chord") {
     const options = [
-      { label: "Dur", value: "" },
-      { label: "Moll", value: "m" },
+      { label: "Dur   😊", value: "" },
+      { label: "Moll   😞", value: "m" },
     ];
     for (const opt of options) {
       const btn = document.createElement("button");
@@ -187,13 +198,13 @@ function renderAnswerButtons() {
 
 
 async function revealAnswer() {
+    let correctButton = null;
     if (currentMode === "count") {
-      const correctBtn = answerControls.querySelector(`[data-count="${currentChord.noteCount}"]`);
-      correctBtn.style.backgroundColor = "green";
+      correctButton = answerControls.querySelector(`[data-count="${currentChord.noteCount}"]`);
     } else {
-      const correctBtn = answerControls.querySelector(`[data-value="${currentChord.chordType}"]`);
-      correctBtn.style.backgroundColor = "green";
+      correctButton = answerControls.querySelector(`[data-value="${currentChord.chordType}"]`);
     }
+    correctButton.classList.add("correct-answer");
     await new Promise(r => setTimeout(r, 1000));
 }
 
@@ -204,7 +215,7 @@ async function startNewRound() {
   }
   // await stopAllChords(); // Doesn't work very well so far.
   answerControls.querySelectorAll("button").forEach(button => {
-    button.style.backgroundColor = "white";
+    button.classList.remove("wrong-answer", "correct-answer");
   });
   currentChord = generateRandomChord(currentMode);
   roundAnswered = false;
@@ -225,7 +236,7 @@ function handleChordGuess(guess) {
     score += 1;
   } else {
     const wrongBtn = answerControls.querySelector(`[data-value="${guess}"]`);
-    wrongBtn.style.backgroundColor = "red";
+    wrongBtn.classList.add("wrong-answer");
   }
   revealAnswer();
   
@@ -245,7 +256,7 @@ function handleCountGuess(guess) {
     score += 1;
   } else {
     const wrongBtn = answerControls.querySelector(`[data-count="${guess}"]`);
-    wrongBtn.style.backgroundColor = "red";
+    wrongBtn.classList.add("wrong-answer");
   }
   revealAnswer();
   
@@ -286,6 +297,19 @@ function enterMode(mode) {
   renderAnswerButtons();
   startNewRound();
 }
+
+
+function toggleDarkMode() {
+  document.body.classList.toggle("dark-mode");
+  darkMode = !darkMode;
+  if (darkMode) {
+    darkModeToggle.textContent = "☀️";
+  } else {
+    darkModeToggle.textContent = "🌙";
+  }
+}
+
+darkModeToggle.addEventListener("click", () => toggleDarkMode());
 
 modeChordBtn.addEventListener("click", () => enterMode("chord"));
 modeCountBtn.addEventListener("click", () => enterMode("count"));
