@@ -83,6 +83,7 @@ const nextBtn = document.getElementById("next-btn");
 const changeModeBtn = document.getElementById("change-mode-btn");
 const answerControls = document.getElementById("answer-controls");
 const feedbackEl = document.getElementById("feedback");
+const question = document.getElementById("question");
 
 const ALLOWED_NOTE_COUNTS = [2, 3, 4];
 
@@ -184,7 +185,23 @@ function renderAnswerButtons() {
   }
 }
 
+
+async function revealAnswer() {
+    if (currentMode === "count") {
+      const correctBtn = answerControls.querySelector(`[data-count="${currentChord.noteCount}"]`);
+      correctBtn.style.backgroundColor = "green";
+    } else {
+      const correctBtn = answerControls.querySelector(`[data-value="${currentChord.chordType}"]`);
+      correctBtn.style.backgroundColor = "green";
+    }
+    await new Promise(r => setTimeout(r, 1000));
+}
+
+
 async function startNewRound() {
+  if (totalRounds > 0 && !roundAnswered) {
+    await revealAnswer();
+  }
   // await stopAllChords(); // Doesn't work very well so far.
   answerControls.querySelectorAll("button").forEach(button => {
     button.style.backgroundColor = "white";
@@ -202,7 +219,6 @@ function handleChordGuess(guess) {
   if (!currentChord || roundAnswered) {
     return;
   }
-
   const isCorrect = guess === currentChord.chordType;
 
   if (isCorrect) {
@@ -211,8 +227,7 @@ function handleChordGuess(guess) {
     const wrongBtn = answerControls.querySelector(`[data-value="${guess}"]`);
     wrongBtn.style.backgroundColor = "red";
   }
-  const correctBtn = answerControls.querySelector(`[data-value="${currentChord.chordType}"]`);
-  correctBtn.style.backgroundColor = "green";
+  revealAnswer();
   
   const answerLabel = `${currentChord.rootName}${currentChord.chordType === "" ? "-dur" : "-moll"}`;
   handleGuess(isCorrect, answerLabel);
@@ -229,11 +244,10 @@ function handleCountGuess(guess) {
   if (isCorrect) {
     score += 1;
   } else {
-    const wrongBtn = answerControls.querySelector(`[data-count="${guess.noteCount}"]`);
+    const wrongBtn = answerControls.querySelector(`[data-count="${guess}"]`);
     wrongBtn.style.backgroundColor = "red";
   }
-  const correctBtn = answerControls.querySelector(`[data-count="${currentChord.noteCount}"]`);
-  correctBtn.style.backgroundColor = "green";
+  revealAnswer();
   
   const answerLabel = `${currentChord.noteCount} tóny`
   handleGuess(isCorrect, answerLabel);
@@ -257,10 +271,14 @@ function enterMode(mode) {
   totalRounds = 0;
   scoreDisplay.textContent = "Skóre: 0 / 0";
 
-  modeLabel.textContent =
-    mode === "chord"
-      ? "Mód: Hádání typu (dur vs. moll"
-      : "Mód: Hádání počtu tónů v souzvuku";
+  if (mode === "chord") {
+    modeLabel.textContent = "Mód: Hádání typu (dur vs. moll)"
+    question.textContent = "Který typ akordu slyšíš?"
+  } else {
+    modeLabel.textContent = "Mód: Hádání počtu tónů v souzvuku"
+    question.textContent = "Kolik tónů slyšíš?"
+  }
+  
 
   modeScreen.hidden = true;
   gameScreen.hidden = false;

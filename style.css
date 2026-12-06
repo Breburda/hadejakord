@@ -103,6 +103,12 @@ button:disabled {
   font-weight: 600;
 }
 
+#question {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
 /* Action buttons row (Replay, Next Chord, Change Mode) */
 #game-screen > button {
   margin-right: 0.5rem;
@@ -111,6 +117,7 @@ button:disabled {
 
 /* Answer buttons grid/row */
 #answer-controls {
+  font-weight: 800;
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
