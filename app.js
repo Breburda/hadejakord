@@ -336,3 +336,11 @@ changeModeBtn.addEventListener("click", () => {
   gameScreen.hidden = true;
   modeScreen.hidden = false;
 });
+
+if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((err) => {
+      console.warn("Service Worker registration failed:", err);
+    });
+  });
+}
