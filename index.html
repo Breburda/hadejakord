@@ -9,6 +9,7 @@
 <body>
   <h1>Hádej akord</h1>
   <button id="dark-mode-toggle">🌙</button>
+
   <!-- Step 1: Mode Selection -->
   <section id="mode-screen">
     <h2>Co budeme procvičovat?</h2>
@@ -22,6 +23,8 @@
 
   <!-- Step 2: Active Gameplay -->
   <section id="game-screen" hidden>
+
+    <button id="soundfont-toggle">🎹</button>
     <p id="mode-label"></p>
     <p id="score-display">Skóre: 0 / 0</p>
 
@@ -35,7 +38,7 @@
     <p id="feedback"></p>
   </section>
 
-  <script src="audio.js"></script>
-  <script src="app.js"></script>
+  <!-- script src="audio.js"></script-->
+  <script type="module" src="app.js"></script>
 </body>
 </html>

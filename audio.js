@@ -1,6 +1,13 @@
+import { Soundfont } from "https://esm.sh/smplr";
+
 let audioCtx = null;
 let masterGain = null;
+let piano = null;
+let pianoLoadPromise = null;
+let pianoReady = false;
+let preferPiano = true;
 const activeVoices = new Set();
+const durationSecs = 4;
 
 function getAudioContext() {
   if (!audioCtx) {
@@ -17,11 +24,47 @@ function getAudioContext() {
   return audioCtx;
 }
 
+export function togglePreferPiano() {
+  preferPiano = !preferPiano;
+}
+
+export function getPreferPiano() {
+  return preferPiano;
+}
+
+export function initPiano() {
+  if (pianoLoadPromise) {
+    return pianoLoadPromise;
+  }
+
+  const ctx = getAudioContext();
+  piano = new Soundfont(ctx, {
+    instrument: "acoustic_grand_piano",
+  });
+
+  pianoLoadPromise = piano.load
+    .then(() => {
+      pianoReady = true;
+      console.log("Piano soundfont ready.");
+    })
+    .catch((err) => {
+      pianoLoadPromise = null;
+      console.warn("Piano soundfont unavailable, using native synth:", err);
+    });
+
+  return pianoLoadPromise;
+}
+
 function midiToFreq(midiNote) {
   return 440 * Math.pow(2, (midiNote - 69) / 12);
 }
 
-async function stopAllChords() {
+export async function stopAllChords() {
+  // Stop soundfont notes if active
+  if (piano && pianoReady) {
+    piano.stop();
+  }
+
   if (!audioCtx || activeVoices.size === 0) {
     return;
   }
@@ -45,10 +88,10 @@ async function stopAllChords() {
   }
 }
 
-function playMidiChord(midiNotes, durationSec = 4) {
+function playSynthChord(midiNotes, durationSec = durationSecs) {
   const ctx = getAudioContext();
   const now = ctx.currentTime;
-  const peakGain = Math.min(0.18, 0.5 / Math.max(1, midiNotes.length));
+  const peakGain = Math.min(0.1, 0.2 / Math.max(1, midiNotes.length));
 
   for (const note of midiNotes) {
     const osc = ctx.createOscillator();
@@ -75,4 +118,33 @@ function playMidiChord(midiNotes, durationSec = 4) {
     osc.start(now);
     osc.stop(now + durationSec + 0.02);
   }
+}
+
+export async function playMidiChord(midiNotes, durationSec = durationSecs) {
+  const ctx = getAudioContext();
+
+  if (preferPiano && !pianoReady) {
+    // Wait up to 1.5s for piano on first play; otherwise fall back to synth
+    await Promise.race([
+      initPiano(),
+      new Promise((resolve) => setTimeout(resolve, 1500)),
+    ]);
+  }
+
+  if (preferPiano && piano && pianoReady) {
+    const now = ctx.currentTime;
+    for (const note of midiNotes) {
+      piano.start({
+        note,
+        time: now,
+        duration: durationSec,
+        velocity: 90,
+      });
+    }
+    return;
+  }
+
+  // Trigger background load on first user gesture and play synth immediately
+  initPiano();
+  playSynthChord(midiNotes, durationSec);
 }

@@ -1,3 +1,6 @@
+import { playMidiChord, stopAllChords, initPiano, getPreferPiano, togglePreferPiano } from "./audio.js";
+
+
 const PitchClass = Object.freeze({
   C: 0,
   CIS: 1,
@@ -75,6 +78,7 @@ const CHORD_VOICINGS = {
 };
 
 let darkMode = false;
+let preferPiano = true;
 let currentMode = null; // "chord" or "count"
 let currentChord = null;
 let roundAnswered = false;
@@ -82,6 +86,7 @@ let score = 0;
 let totalRounds = 0;
 
 const darkModeToggle = document.getElementById("dark-mode-toggle");
+const soundfontToggle = document.getElementById("soundfont-toggle");
 const modeScreen = document.getElementById("mode-screen");
 const gameScreen = document.getElementById("game-screen");
 const modeChordBtn = document.getElementById("mode-chord-btn");
@@ -309,8 +314,19 @@ function toggleDarkMode() {
   }
 }
 
-darkModeToggle.addEventListener("click", () => toggleDarkMode());
 
+function toggleSoundfont() {
+    togglePreferPiano();
+    if (getPreferPiano()) {
+        soundfontToggle.textContent = "🎹";
+    } else {
+        soundfontToggle.textContent = "〰️";
+    }
+}
+
+
+darkModeToggle.addEventListener("click", () => toggleDarkMode());
+soundfontToggle.addEventListener("click", () => toggleSoundfont());
 modeChordBtn.addEventListener("click", () => enterMode("chord"));
 modeCountBtn.addEventListener("click", () => enterMode("count"));
 
