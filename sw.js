@@ -4,6 +4,8 @@ const CORE_ASSETS = [
   "./index.html",
   "./style.css",
   "./audio.js",
+  "./chords.js",
+  "./pitch.js",
   "./app.js",
 ];
 
