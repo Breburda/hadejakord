@@ -100,6 +100,7 @@ function renderMicrophoneButton() {
     }
   };
 
+  mic.classList.add("recording");
   mic.addEventListener("pointerdown", beginHold);
   window.addEventListener("pointerup", endHold);
   window.addEventListener("pointercancel", endHold);
