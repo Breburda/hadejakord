@@ -252,7 +252,7 @@ function enterMode(mode) {
       modeLabel.textContent = "Mód: Hádání počtu tónů v souzvuku";
       question.textContent = "Kolik tónů slyšíš?";
       break;
-    case "pitch:
+    case "pitch":
       modeLabel.textContent = "Mód: Přezpívání předehraného tónu";
       question.textContent = "Poslechni si tón, podrž mikrofon a zopakuj tón.";
       break;
