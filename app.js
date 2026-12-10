@@ -270,7 +270,7 @@ function enterMode(mode) {
       /*Fallthrough*/
     case "count":
       renderChordAnswerButtons();
-      startNewCountRound();
+      startNewChordRound();
       break;
     case "pitch":
       renderMicrophoneButton();
@@ -316,6 +316,8 @@ nextBtn.addEventListener("click", () => {
   scoreDisplay.textContent = `Skóre: ${score} / ${totalRounds}`;
   if (currentMode === "pitch") {
     startNewPitchRound();
+  } else if (currentMode === "chord-pitch") {
+    startNewChordPitchRound();
   } else {
     startNewChordRound();
   }
