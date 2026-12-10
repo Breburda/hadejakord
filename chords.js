@@ -125,6 +125,16 @@ function getVoicingPoolForMode(mode) {
     return pool;
   }
 
+  if (mode === "chord-pitch") {
+    const pool = [];
+    for (const chordType of ["", "m"]) {
+      for (const offset of [-1, 0, 1]) {
+        pool.push((CHORD_VOICINGS[chordType][0]).map((note) => note + OCTAVE_SEMITONES * offset));
+      }
+    }
+    return pool;
+  }
+
   // For "count" mode: collect all voicings whose note count is in ALLOWED_NOTE_COUNTS
   const byCount = new Map(ALLOWED_NOTE_COUNTS.map((count) => [count, []]));
 
