@@ -109,7 +109,7 @@ function buildChord(rootValue, chordType, voicingIndex, transposeRandomly = fals
     rootName: PITCH_NAMES[rootValue],
     chordType,
     voicingIndex,
-    midiNotes.map((note) => note + octaveOffset * OCTAVE_SEMITONES * (transposeRandomly ? 1 : 0)),
+    midiNotes: midiNotes.map((note) => note + octaveOffset * OCTAVE_SEMITONES * (transposeRandomly ? 1 : 0)),
     noteCount: midiNotes.length,
   };
 }
