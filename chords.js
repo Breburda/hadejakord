@@ -130,7 +130,7 @@ function getVoicingPoolForMode(mode) {
     const pool = [];
     for (const chordType of ["", "m"]) {
       const voicings = CHORD_VOICINGS[chordType] ?? [];
-      pool.push({ chordType, 0 });
+      pool.push({ chordType: chordType, 0 });
     }
   }
 
