@@ -1,7 +1,7 @@
 import { PitchDetector } from "https://esm.sh/pitchy";
 
 const OCTAVE_MULTIPLIERS = [1 / 16, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4, 8];
-const CLARITY_THRESHOLD = 0.88;
+const CLARITY_THRESHOLD = 0.67;
 const SILENCE_TIMEOUT_MS = 2000;
 const NO_INPUT_TIMEOUT_MS = 8000;
 const LOWER_TOLERANCE = 23 / 24;
@@ -105,13 +105,13 @@ export function evaluateSungFrequencies(frequencies, targetMidiNote) {
       matchedOctaveMultiplier: null,
     };
   }
-  const targetHz = midiToFreq(midiNote);
+  const targetHz = midiToFreq(targetMidiNote);
   const result = matchesTargetFrequency(medianHz, targetHz);
   if (result.matched) {
     return {
       matched: true,
       medianHz,
-      matchedMidiNote: midiNote,
+      matchedMidiNote: targetMidiNote,
       matchedOctaveMultiplier: result.matchedOctaveMultiplier,
     };
   }
