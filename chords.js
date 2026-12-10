@@ -99,16 +99,17 @@ function randomItem(items) {
   return items[randomInt(items.length)];
 }
 
-function buildChord(rootValue, chordType, voicingIndex) {
+function buildChord(rootValue, chordType, voicingIndex, transposeRandomly = false) {
   const intervals = CHORD_VOICINGS[chordType][voicingIndex];
   const midiNotes = intervals.map((offset) => 60 + rootValue + offset);
 
+  const octaveOffset = randomItem([-1, 0, 0, 1]);
   return {
     rootValue,
     rootName: PITCH_NAMES[rootValue],
     chordType,
     voicingIndex,
-    midiNotes,
+    midiNotes.map((note) => note + octaveOffset * OCTAVE_SEMITONES * (transposeRandomly ? 1 : 0)),
     noteCount: midiNotes.length,
   };
 }
@@ -126,13 +127,18 @@ function getVoicingPoolForMode(mode) {
   }
 
   if (mode === "chord-pitch") {
-    const pool = [];
+    /*const pool = [];
     for (const chordType of ["", "m"]) {
       for (const offset of [-1, 0, 1]) {
         pool.push((CHORD_VOICINGS[chordType][0]).map((note) => note + OCTAVE_SEMITONES * offset));
       }
     }
-    return pool;
+    return pool;*/
+    const pool = [];
+    for (const chordType of ["", "m"]) {
+      const voicings = CHORD_VOICINGS[chordType] ?? [];
+      pool.push({ chordType, 0 });
+    }
   }
 
   // For "count" mode: collect all voicings whose note count is in ALLOWED_NOTE_COUNTS
@@ -168,11 +174,10 @@ export function generateRandomChord(mode) {
   }
 
   if (mode === "pitch") {
-    const pitchClass = randomItem(Object.values(PitchClass));
-    const note = MIDI_C + pitchClass + OCTAVE_SEMITONES * randomItem(SINGLE_NOTE_OCTAVES);
+    const note = MIDI_C + rootValue + OCTAVE_SEMITONES * randomItem(SINGLE_NOTE_OCTAVES);
     return {
-        rootValue: pitchClass,
-        rootName: PITCH_NAMES[pitchClass],
+        rootValue: rootValue,
+        rootName: PITCH_NAMES[rootValue],
         chordType: null,
         voicingIndex: null,
         midiNotes: [note],
@@ -180,4 +185,9 @@ export function generateRandomChord(mode) {
     };
   }
 
+  if (mode === "chord-pitch") {
+    const pool = getVoicingPoolForMode("chordPitch");
+    const { chordType, voicingIndex } = randomItem(pool);
+    return buildChord(rootValue, chordType, 0, true);
+  }
 }
