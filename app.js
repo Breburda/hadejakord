@@ -282,7 +282,7 @@ soundfontToggle.addEventListener("click", () => toggleSoundfont());
 modeChordBtn.addEventListener("click", () => enterMode("chord"));
 modeCountBtn.addEventListener("click", () => enterMode("count"));
 modePitchBtn.addEventListener("click", () => enterMode("pitch"));
-modeChordPitchBtn.addEventListener("click", () => enterMode("chordPitch");
+modeChordPitchBtn.addEventListener("click", () => enterMode("chordPitch"));
 
 replayBtn.addEventListener("click", () => {
   if (currentChord) {
