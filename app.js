@@ -201,7 +201,7 @@ function handleChordGuess(guess) {
   }
   revealChordAnswer();
 
-  const answerLabel = `Zvoleno: ${guess === "" ? Dur : Moll}. Ve skutečnosti: ${currentChord.rootName}${currentChord.chordType === "" ? "-dur" : "-moll"}`;
+  const answerLabel = `Zvoleno: ${guess === "" ? "Dur" : "Moll"}. Ve skutečnosti: ${currentChord.rootName}${currentChord.chordType === "" ? "-dur" : "-moll"}`;
   handleGuess(isCorrect, answerLabel);
 }
 
@@ -231,7 +231,7 @@ function handleGuess(isCorrect, answerLabel) {
   totalRounds += 1;
 
   feedbackEl.textContent = isCorrect
-    ? `Správně! ${answerLabel}.`
+    ? `Správně, nádhero! ${answerLabel}.`
     : `Bohužel ne. ${answerLabel}.`;
 
   scoreDisplay.textContent = `Skóre: ${score} / ${totalRounds}`;

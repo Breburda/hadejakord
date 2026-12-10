@@ -131,6 +131,10 @@ export async function playMidiChord(midiNotes, durationSec = durationSecs) {
     ]);
   }
 
+  // In audio.js (or called before playing):
+  if (audioCtx && audioCtx.state === "suspended") {
+    await audioCtx.resume();
+  }
   if (preferPiano && piano && pianoReady) {
     const now = ctx.currentTime;
     for (const note of midiNotes) {
