@@ -187,7 +187,7 @@ function handleChordGuess(guess) {
   }
   revealChordAnswer();
 
-  const answerLabel = `Zvoleno: ${guess}. Ve skutečnosti: ${currentChord.rootName}${currentChord.chordType === "" ? "-dur" : "-moll"}`;
+  const answerLabel = `Zvoleno: ${guess === "" ? Dur : Moll}. Ve skutečnosti: ${currentChord.rootName}${currentChord.chordType === "" ? "-dur" : "-moll"}`;
   handleGuess(isCorrect, answerLabel);
 }
 
