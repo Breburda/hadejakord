@@ -84,8 +84,10 @@ const ALLOWED_NOTE_COUNTS = [2, 3, 4];
 const SINGLE_NOTE_OCTAVES = [0, 1, 2, 2];
 
 export function midiToName(midiNote) {
-    return PITCH_NAMES[(midiNote - MIDI_C) % OCTAVE_SEMITONES];
+  const index = (((midiNote - MIDI_C) % OCTAVE_SEMITONES) + OCTAVE_SEMITONES) % OCTAVE_SEMITONES;
+  return PITCH_NAMES[index];
 }
+
 
 export function getDistinctNoteCounts() {
   return [...ALLOWED_NOTE_COUNTS];
@@ -132,6 +134,7 @@ function getVoicingPoolForMode(mode) {
       const voicings = CHORD_VOICINGS[chordType] ?? [];
       pool.push({ chordType: chordType, voicingIndex: 0 });
     }
+    return pool;
   }
 
   // For "count" mode: collect all voicings whose note count is in ALLOWED_NOTE_COUNTS
