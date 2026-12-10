@@ -95,7 +95,7 @@ export function matchesTargetFrequency(sampleFreq, targetFreq) {
 /**
  * Evaluates recorded Hz samples against one or more target MIDI notes.
  */
-export function evaluateSungFrequencies(frequencies, targetMidiNotes) {
+export function evaluateSungFrequencies(frequencies, targetMidiNote) {
   const medianHz = computeMedianFrequency(frequencies);
   if (!medianHz) {
     return {
@@ -105,18 +105,15 @@ export function evaluateSungFrequencies(frequencies, targetMidiNotes) {
       matchedOctaveMultiplier: null,
     };
   }
-
-  for (const midiNote of targetMidiNotes) {
-    const targetHz = midiToFreq(midiNote);
-    const result = matchesTargetFrequency(medianHz, targetHz);
-    if (result.matched) {
-      return {
-        matched: true,
-        medianHz,
-        matchedMidiNote: midiNote,
-        matchedOctaveMultiplier: result.matchedOctaveMultiplier,
-      };
-    }
+  const targetHz = midiToFreq(midiNote);
+  const result = matchesTargetFrequency(medianHz, targetHz);
+  if (result.matched) {
+    return {
+      matched: true,
+      medianHz,
+      matchedMidiNote: midiNote,
+      matchedOctaveMultiplier: result.matchedOctaveMultiplier,
+    };
   }
 
   return {
