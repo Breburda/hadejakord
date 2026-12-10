@@ -265,6 +265,24 @@ function enterMode(mode) {
 
   modeScreen.hidden = true;
   gameScreen.hidden = false;
+  switch (mode) {
+    case "chord":
+      /*Fallthrough*/
+    case "count":
+      renderChordAnswerButtons();
+      startNewCountRound();
+      break;
+    case "pitch":
+      renderMicrophoneButton();
+      startNewPitchRound();
+      break;
+    case "chord-pitch":
+      renderMicrophoneButton();
+      startNewChordPitchRound();
+      break;
+    default:
+      break;
+  }
 }
 
 function toggleDarkMode() {
