@@ -243,27 +243,28 @@ function enterMode(mode) {
   totalRounds = 0;
   scoreDisplay.textContent = "Skóre: 0 / 0";
 
-  if (mode === "chord") {
-    modeLabel.textContent = "Mód: Hádání typu (dur vs. moll)";
-    question.textContent = "Který typ akordu slyšíš?";
-  } else if (mode === "count") {
-    modeLabel.textContent = "Mód: Hádání počtu tónů v souzvuku";
-    question.textContent = "Kolik tónů slyšíš?";
-  } else if (mode === "pitch") {
-    modeLabel.textContent = "Mód: Přezpívání předehraného tónu";
-    question.textContent = "Poslechni si tón, podrž mikrofon a zopakuj tón."
+  switch (currentMode) {
+    case "chord":
+      modeLabel.textContent = "Mód: Hádání typu (dur vs. moll)";
+      question.textContent = "Který typ akordu slyšíš?";
+      break;
+    case "count":
+      modeLabel.textContent = "Mód: Hádání počtu tónů v souzvuku";
+      question.textContent = "Kolik tónů slyšíš?";
+      break;
+    case "pitch:
+      modeLabel.textContent = "Mód: Přezpívání předehraného tónu";
+      question.textContent = "Poslechni si tón, podrž mikrofon a zopakuj tón.";
+      break;
+    case "chord-pitch":
+      modeLabel.textContent = "Mód: Přezpívání tónu z předehraného akordu";
+      question.textContent = "Poslechni si akord, podrž mikrofon a zopakuj daný tón.";
+    default:
+      break;
   }
 
   modeScreen.hidden = true;
   gameScreen.hidden = false;
-
-  if (mode !== "pitch") {
-    renderChordAnswerButtons();
-    startNewChordRound();
-  } else {
-    renderMicrophoneButton();
-    startNewPitchRound();
-  }
 }
 
 function toggleDarkMode() {
@@ -282,7 +283,7 @@ soundfontToggle.addEventListener("click", () => toggleSoundfont());
 modeChordBtn.addEventListener("click", () => enterMode("chord"));
 modeCountBtn.addEventListener("click", () => enterMode("count"));
 modePitchBtn.addEventListener("click", () => enterMode("pitch"));
-modeChordPitchBtn.addEventListener("click", () => enterMode("chordPitch"));
+modeChordPitchBtn.addEventListener("click", () => enterMode("chord-pitch"));
 
 replayBtn.addEventListener("click", () => {
   if (currentChord) {
