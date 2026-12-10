@@ -179,7 +179,7 @@ export function generateRandomChord(mode) {
   }
 
   if (mode === "chord-pitch") {
-    const pool = getVoicingPoolForMode("chordPitch");
+    const pool = getVoicingPoolForMode("chord-pitch");
     const { chordType, voicingIndex } = randomItem(pool);
     return buildChord(rootValue, chordType, 0, true);
   }
