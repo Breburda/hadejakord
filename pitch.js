@@ -96,6 +96,7 @@ export function matchesTargetFrequency(sampleFreq, targetFreq) {
  * Evaluates recorded Hz samples against one or more target MIDI notes.
  */
 export function evaluateSungFrequencies(frequencies, targetMidiNote) {
+  
   const medianHz = computeMedianFrequency(frequencies);
   if (!medianHz) {
     return {
@@ -209,8 +210,8 @@ export async function startPitchRecording(onAutoStop = null) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     stream = await navigator.mediaDevices.getUserMedia({
       audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
+        echoCancellation: false,
+        noiseSuppression: false,
         autoGainControl: true,
       },
     });
@@ -264,7 +265,7 @@ export async function startPitchRecording(onAutoStop = null) {
 
     analyserNode.getFloatTimeDomainData(inputBuffer);
     const [pitchHz, clarity] = detector.findPitch(inputBuffer, micAudioCtx.sampleRate);
-
+    // console.log(pitchHz, " Hz, ", clarity * 100, " %");
     const isClearVoice =
       clarity >= CLARITY_THRESHOLD &&
       Number.isFinite(pitchHz) &&
