@@ -127,13 +127,6 @@ function getVoicingPoolForMode(mode) {
   }
 
   if (mode === "chord-pitch") {
-    /*const pool = [];
-    for (const chordType of ["", "m"]) {
-      for (const offset of [-1, 0, 1]) {
-        pool.push((CHORD_VOICINGS[chordType][0]).map((note) => note + OCTAVE_SEMITONES * offset));
-      }
-    }
-    return pool;*/
     const pool = [];
     for (const chordType of ["", "m"]) {
       const voicings = CHORD_VOICINGS[chordType] ?? [];
