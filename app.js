@@ -8,6 +8,7 @@ let currentChord = null;
 let roundAnswered = false;
 let score = 0;
 let totalRounds = 0;
+let singRoot = true;
 
 const darkModeToggle = document.getElementById("dark-mode-toggle");
 const soundfontToggle = document.getElementById("soundfont-toggle");
@@ -16,6 +17,7 @@ const gameScreen = document.getElementById("game-screen");
 const modeChordBtn = document.getElementById("mode-chord-btn");
 const modeCountBtn = document.getElementById("mode-count-btn");
 const modePitchBtn = document.getElementById("mode-pitch-btn");
+const modeChordPitchBtn = document.getElementById("mode-chord-pitch-btn");
 
 const modeLabel = document.getElementById("mode-label");
 const scoreDisplay = document.getElementById("score-display");
@@ -111,7 +113,7 @@ function handleRecordingComplete(result) {
   }
 
   const freqs = result?.frequencies ?? [];
-  const outcome = evaluateSungFrequencies(freqs, currentChord.midiNotes);
+  const outcome = evaluateSungFrequencies(freqs, currentChord.midiNotes[singRoot ? 0 : 2]);
 
   // No clear pitch samples were captured (e.g., user released immediately or didn't sing)
   if (!outcome.medianHz) {
@@ -126,7 +128,7 @@ function handleRecordingComplete(result) {
     outcome.matchedMidiNote !== null
       ? midiToName(outcome.matchedMidiNote)
       : midiToName(currentChord.rootValue);
-  const actualNoteName = midiToName(currentChord.midiNotes[0]);
+  const actualNoteName = midiToName(currentChord.midiNotes[singRoot ? 0 : 2]);
 
   const answerLabel = `Nahráno: ${sungNoteName}. Ve skutečnosti: ${actualNoteName}`;
   handleGuess(outcome.matched, answerLabel);
@@ -166,6 +168,18 @@ async function startNewPitchRound() {
   roundAnswered = false;
   replayBtn.disabled = false;
   feedbackEl.textContent = "Poslouchej a přezpívej tón.";
+
+  playMidiChord(currentChord.midiNotes);
+}
+
+
+async function startNewChordPitchRound() {
+  currentChord = generateRandomChord(currentMode);
+  singRoot = Math.random() < 0.5;
+  roundAnswered = false;
+  replayBtn.disabled = false;
+  
+  feedbackEl.textContent = `Poslouchej a přezpívej ${singRoot ? "nejnižší" : "nejvyšší"} tón.`;
 
   playMidiChord(currentChord.midiNotes);
 }
@@ -268,6 +282,7 @@ soundfontToggle.addEventListener("click", () => toggleSoundfont());
 modeChordBtn.addEventListener("click", () => enterMode("chord"));
 modeCountBtn.addEventListener("click", () => enterMode("count"));
 modePitchBtn.addEventListener("click", () => enterMode("pitch"));
+modeChordPitchBtn.addEventListener("click", () => enterMode("chordPitch");
 
 replayBtn.addEventListener("click", () => {
   if (currentChord) {
