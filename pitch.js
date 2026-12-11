@@ -8,6 +8,7 @@ const LOWER_TOLERANCE = 23 / 24;
 const UPPER_TOLERANCE = 25 / 24;
 const A_HZ = 440;
 const A_MIDI = 69;
+const OCTAVE_SEMITONES = 12;
 
 let micStream = null;
 let micAudioCtx = null;
@@ -27,23 +28,11 @@ export function midiToFreq(midiNote) {
 
 // Snaps to roughly the closest semitone
 export function freqToMidi(frequency) {
-  if (frequency == 0) {
+  if (!Number.isFinite(frequency) || frequency <= 0) {
     return null;
   }
-  var normalisedFrequency = frequency;
-  if (normalisedFrequency < A_HZ) {
-    while (normalisedFrequency < A_HZ) {
-        normalisedFrequency *= 2;
-    }
-  }
-  if (normalisedFrequency / 2 > A_HZ) {
-    while (normalisedFrequency / 2 > A_HZ) {
-        normalisedFrequency /= 2;
-    }
-  }
-  const semitone = A_HZ / 12;
-  const semitonesUpFromA = Math.round((normalisedFrequency - A_HZ) / semitone);
-  return A_MIDI + semitonesUpFromA;
+
+  return Math.round(A_MIDI + OCTAVE_SEMITONES * Math.log2(frequency / A_HZ));
 }
 
 export function isPitchRecording() {
