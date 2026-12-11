@@ -179,8 +179,8 @@ async function startNewChordPitchRound() {
   singRoot = Math.random() < 0.5;
   roundAnswered = false;
   replayBtn.disabled = false;
-  
-  feedbackEl.textContent = `Poslouchej a přezpívej ${singRoot ? "nejnižší" : "nejvyšší"} tón.`;
+  question.textContent = `Který je ${singRoot ? "NEJNIŽSÍ" : "NEJVYŠŠÍ"} tón?`;
+  feedbackEl.textContent = `Poslouchej a přezpívej daný tón.`;
 
   playMidiChord(currentChord.midiNotes);
 }
