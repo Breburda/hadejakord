@@ -226,3 +226,13 @@ button.recording {
   top: 8px;
   right: 16px;
 }
+
+/* Answer buttons grid/row */
+#main-controls {
+  font-weight: 500;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}

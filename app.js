@@ -18,6 +18,7 @@ const modeChordBtn = document.getElementById("mode-chord-btn");
 const modeCountBtn = document.getElementById("mode-count-btn");
 const modePitchBtn = document.getElementById("mode-pitch-btn");
 const modeChordPitchBtn = document.getElementById("mode-chord-pitch-btn");
+const mainControls = document.getElementById("main-controls");
 
 const modeLabel = document.getElementById("mode-label");
 const scoreDisplay = document.getElementById("score-display");
@@ -107,6 +108,21 @@ function renderMicrophoneButton() {
 
   answerControls.appendChild(mic);
 }
+
+
+function renderPitchHintButton() {
+  const pitchHintButton = document.createElement("button");
+  pitchHintButton.textContent = "Nápověda";
+  pitchHintButton.addEventListener("click", () => playHint());
+  
+  mainControls.appendChild(pitchHintButton);
+}
+
+function playHint() {
+  const correctNote = currentChord.midiNotes[singRoot ? 0 : 2];
+  playMidiChord([correctNote]);
+}
+
 
 function handleRecordingComplete(result) {
   if (!currentChord || roundAnswered) {
@@ -279,6 +295,7 @@ function enterMode(mode) {
       break;
     case "chord-pitch":
       renderMicrophoneButton();
+      renderPitchHintButton();
       startNewChordPitchRound();
       break;
     default:
@@ -303,6 +320,7 @@ modeChordBtn.addEventListener("click", () => enterMode("chord"));
 modeCountBtn.addEventListener("click", () => enterMode("count"));
 modePitchBtn.addEventListener("click", () => enterMode("pitch"));
 modeChordPitchBtn.addEventListener("click", () => enterMode("chord-pitch"));
+
 
 replayBtn.addEventListener("click", () => {
   if (currentChord) {
