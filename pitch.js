@@ -212,7 +212,7 @@ export async function startPitchRecording(onAutoStop = null) {
       audio: {
         echoCancellation: false,
         noiseSuppression: false,
-        autoGainControl: true,
+        autoGainControl: false,
       },
     });
 
