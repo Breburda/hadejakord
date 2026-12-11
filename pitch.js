@@ -63,7 +63,7 @@ export function computeMedianFrequency(frequencies) {
       return null;
     }
     frequencies.sort((a, b) => a - b);
-    return frequencies[frequencies.length / 2];
+    return frequencies[Math.floor(frequencies.length / 2)];
 }
 
 /**
