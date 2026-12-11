@@ -149,14 +149,9 @@ function cleanupAudioNodes() {
     }
     micStream = null;
   }
-
-  if (micAudioCtx) {
-    micAudioCtx.close().catch(() => {});
-    micAudioCtx = null;
-  }
-
   analyserNode = null;
 }
+
 
 function finishRecording(triggerCallback) {
   const wasActive = isRecording || Boolean(micStream);
@@ -182,6 +177,16 @@ function finishRecording(triggerCallback) {
 
   return result;
 }
+
+
+function getMicAudioContext() {
+  if (!micAudioCtx || micAudioCtx.state === "closed") {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    micAudioCtx = new AudioContextClass();
+  }
+  return micAudioCtx;
+}
+
 
 /**
  * Stops recording manually and returns { frequencies, medianHz } (or null if nothing was active).
@@ -223,7 +228,7 @@ export async function startPitchRecording(onAutoStop = null) {
     }
 
     micStream = stream;
-    micAudioCtx = new AudioContextClass();
+    micAudioCtx = getMicAudioContext();
     if (micAudioCtx.state === "suspended") {
       await micAudioCtx.resume();
     }
