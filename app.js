@@ -329,6 +329,7 @@ replayBtn.addEventListener("click", () => {
 });
 
 nextBtn.addEventListener("click", () => {
+  stopAllChords();
   if (!roundAnswered) {
     totalRounds += 1;
   }
@@ -343,6 +344,7 @@ nextBtn.addEventListener("click", () => {
 });
 
 changeModeBtn.addEventListener("click", () => {
+  stopAllChords();
   currentMode = null;
   currentChord = null;
   replayBtn.disabled = true;
